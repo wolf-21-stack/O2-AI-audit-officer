@@ -1,0 +1,535 @@
+{
+  "schema": "build_meta/1",
+  "engine_version": "1.0.0",
+  "rules_text_sha256": {
+    "B001@3.0": "2a83a1fb417e7626dc0e0f6c2d4fbd6bd0f35c002b757281e557abc18d588463",
+    "B001@3.1": "4ada88ded2c1433227e95128ec4c9a854f18ce36b01e588fce1f39c080eab810",
+    "R001@3.0": "e50f183bfe0fbf5410d89b1eab6f8927a167b90856131fbc307a459721c12cc0",
+    "R002@3.0": "bbf81a5d12651f0ae115859e1792c0e99b483a3e43cc7ed619919fe880cbd7ce",
+    "R003@3.0": "ee8cd3a72ae3c7092ced926d905adaf8b4bfd2c705cfc745cb5ae635f345cb09",
+    "R004@3.0": "aa9e3106acf6dae5a83aad60e15ace086d62ace60c5284dd68a28cacc59a4352",
+    "R005@3.0": "4941ce17a35039b96b3afd7af83fbe1afa1ce7daefcc6d41b5c47f86adb95287",
+    "R006@3.0": "4c22b90263ccbafe409b055f4d8f07386626e42a5c772fdc86e65f0d7df67ff8",
+    "R007@3.0": "e982fd99f4add48a8becccfb6f880fc32f873222d7846af7c31817309711d84e",
+    "R008@3.0": "56b72f9606b0bb9e3ad98d912651cc846b57db1946607bfa517d33a52eb1c513",
+    "R009@3.0": "6189c430404bd88c832adbf04b654a9640a78a5302a4ea06affa5d8fcd5e995f",
+    "R010@3.0": "e1b1e52a888e0676a286ab39b80a3f23bea604eb13ec3438fb2307dda0b69592",
+    "R011@3.0": "69b5f92d4310e43787865a5e413dccf969d617f69ae38dea6916ffb3cc542b24",
+    "R012@3.0": "b7e7adbaf1d7210acd901e7c40fb1a2341e1d1e198e6249a5b16b4174dc3c580",
+    "R013@3.0": "5f06ecfa518a383a5df478bb762003f9fdbbeea257ed9876873fab427d86518c",
+    "R014@3.0": "3562597e99778c61d1d872b436265a7b97e25dd73e2c3f626f9c5ee2b229543e",
+    "R015@3.0": "dd713a6d10f9b23e22f504ee352e5df6a44fa6a26aeb28d1c654771872f29e5e",
+    "R016@3.0": "abf889091759023e457a33492de40e2aca1d304b4f4f472c10b4efbfbe451ed1",
+    "R017@3.0": "66aac961096d3e074957da87519f095b82aefaa97d17bc6dc58c12b20a55a031",
+    "R018@3.0": "b05b637ba00c51895cce7a5062fb5b37997dd931d635773fc346c8122686081a",
+    "R019@3.0": "1aaf77a19764476a418577ae6fde134a4a0985b3abf44311a358fd523a854707",
+    "R020@3.0": "503d97c0cf16f70a49b2ae67a13157a9aa7441358e160e39b529c72d2918985f",
+    "R021@3.0": "682c86424886f791ae00da5e688793e94a60dff6eabed6a4b692ec63a9837996",
+    "R022@3.0": "600bf6a8eea362c556766daca31c0fa1ec8446564867e38d490067d708757063",
+    "R023@3.0": "8465ee205851e061ae19a354cbc74db6d1524e4170ed6826ecfba08b11226e68",
+    "R024@3.0": "8cbe32422c899c8dfffabce3dbd06d14b3bdb7136ee48444485e877aa714e3a4",
+    "R025@3.0": "01840382bd5f40c0420cf3798e622f47909822ad46a8b416ce1e56da876647fa",
+    "R026@3.0": "1ab0b9a76e827f10901b0b9887edb3eae75dfc0e2c27231956cea80a8e47f581",
+    "R027@3.0": "0d5abcfdda91558dc5aca622a6411b67d27d6a412e2b628aaaef062a88c725bb",
+    "R028@3.0": "a311a418fcb1154e116a29ffe54a6402ab6b7655d393384176a8e90b1af58fbc",
+    "R029@3.0": "34714a6af025583ea59453660e6500f7c6f5a4cef85df661001dc83695a931bf",
+    "R030@3.0": "77bcb3ee2cfef68a3cea4bd3ad8b71c2e4f120730054c44babc8977d35b09e2d",
+    "R031@3.0": "8258b11443be7f32f0e5e8b3f6bba204899924610c6f82e20124f67bf5dd8373",
+    "R032@3.0": "1764cd1b7152d1ede709322d0dbea71c76225edd88443d9e834c1dcc5fa61b11",
+    "R033@3.0": "27ec5aeec2bd0ee7ad9fde91af85446b3d9b790dc0500636daba0cea8f28a0d5",
+    "R034@3.0": "49c8f3b95b693aaa6f2b62a822174f1d2c659b793159e84cfb3ec9f8bcae2905",
+    "R035@3.0": "e13ee3cc185f35c51ea3ac48a62ae5ab51e94c6f7d48980569a4f8749dfff637",
+    "R036@3.0": "7cc4898aee99582fa182732fe3b207e5c443fea52a609157e32ee92a69cfcd67",
+    "R037@3.0": "353b13037265d5820e4a5c43bc0fcffee5fd602908838aa8bddc33665188e13a",
+    "R038@3.0": "6a8dd416c32740b7d09daf07903d060c6dc586ad4f3294ad673a9179f0f2c034",
+    "R039@3.0": "6813fecdab278793d2ad59093a6bbd064215e41fb1c19e1b1b9d8d701db4f4b4",
+    "R040@3.0": "a389f7e0df6cd9bbca4d438e3407d0db986a329f0b1a13e998096632d756f731",
+    "R041@3.0": "60cb88c6daf4e2ee41f1249e62cf7b7d8e9504c733e5abcf3b9be2bc9693f0a5",
+    "R042@3.0": "2900aa05dcb16b87520b26024572e8cde5b978857553934699a5855dcfe4cf77",
+    "R043@3.0": "ef88a62f0666d1ab3ad79928a8130e48e4b2e67d79a7ff80b50cdced9cd4afcc",
+    "R044@3.0": "63c285d1df0ef27d20c961feaee111e74230fdb92d58a2cd89ab9fbd2d899350",
+    "R045@3.0": "47d885a689bbcc9cf10f71e9669574fe1e16dc8648e4bb60e26171e4fae51745",
+    "R046@3.0": "55c083a431b6c4d7ae9221db71386cd8fb4fac84b488ac6f28aaff98410dc461",
+    "R047@3.0": "fb13dfaf4babc6b2844299b89707117837085003401368b77ebbd622eb8fc9fa",
+    "R048@3.0": "cc6078741cc0233858480b8428944b4e783eebfc8a6ccf42a2a2ef4aab5e7ab7",
+    "R049@3.0": "ae0f41e07437222ee4780d6798313ba42d4c330edfe912319ef927ffa0ba9987",
+    "R050@3.0": "f4e273ff4121bf23fab6c25838314a371fae38921f347b7a1fbb09761094c40a",
+    "R051@3.0": "0c27597e0641529f6bee155f20c60ca75d64f72aee0cbd13ddcaa1d7b271dd22",
+    "R052@3.0": "e066baac0ffa3511548ef79e1bc2c9392cdcd2f2b917e9c40aa224e094606c38",
+    "R053@3.0": "06c7760b07f92fdd2c272b6b675c2002015eaf548fd29058249468701c310b15",
+    "R054@3.0": "0ebe27c53be73933839659f73e87852a9747cd318b14616989a24375684ddfa2",
+    "R055@3.0": "58d18e47f56a5f6feddc72ca97e64c332f3335f53407e76ea634edbd23299de3",
+    "R056@3.0": "ea6444cb3090bc5afdc3057bf605a5ef6bc87c07ace945ed54c64515b1b08678",
+    "R057@3.0": "e133f0cafc662b27be911ab6ab6fca28f30692f8030276c1356c5e2c8f7b3cf7",
+    "R058@3.0": "a6bf6055226836fb562d676cb3bcb177ebe8b62134cbfa6a5ad6f7877a733e09",
+    "R059@3.0": "733feec330536a62565aa23df4374f9dbd0229dff232de11bb0277c28a3ef123",
+    "R060@3.0": "3c0edc7be34d2689a2c17ee5a5efb063d45ee369acd109de86dd8cdbdb658811"
+  },
+  "dependency_graph": {
+    "B001@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.number@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.b001"
+    ],
+    "B001@3.1": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.number@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.b001"
+    ],
+    "R001@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_visual"
+    ],
+    "R002@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_visual"
+    ],
+    "R003@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_visual"
+    ],
+    "R004@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_visual"
+    ],
+    "R005@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_visual"
+    ],
+    "R006@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_visual"
+    ],
+    "R007@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_identity"
+    ],
+    "R008@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_identity"
+    ],
+    "R009@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_identity"
+    ],
+    "R010@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_identity"
+    ],
+    "R011@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_identity"
+    ],
+    "R012@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_identity"
+    ],
+    "R013@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_format"
+    ],
+    "R014@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_format"
+    ],
+    "R015@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_format"
+    ],
+    "R016@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_format"
+    ],
+    "R017@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_format"
+    ],
+    "R018@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_format"
+    ],
+    "R019@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_visual"
+    ],
+    "R020@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_visual"
+    ],
+    "R021@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_visual"
+    ],
+    "R022@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_visual"
+    ],
+    "R023@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_visual"
+    ],
+    "R024@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_visual"
+    ],
+    "R025@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_visual"
+    ],
+    "R026@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_visual"
+    ],
+    "R027@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_visual"
+    ],
+    "R028@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_visual"
+    ],
+    "R029@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_visual"
+    ],
+    "R030@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_visual"
+    ],
+    "R031@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_content"
+    ],
+    "R032@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_content"
+    ],
+    "R033@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_content"
+    ],
+    "R034@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_content"
+    ],
+    "R035@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_content"
+    ],
+    "R036@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_content"
+    ],
+    "R037@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_numeric"
+    ],
+    "R038@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_numeric"
+    ],
+    "R039@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_numeric"
+    ],
+    "R040@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_numeric"
+    ],
+    "R041@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_numeric"
+    ],
+    "R042@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_numeric"
+    ],
+    "R043@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_doc"
+    ],
+    "R044@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_doc"
+    ],
+    "R045@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_doc"
+    ],
+    "R046@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_doc"
+    ],
+    "R047@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_doc"
+    ],
+    "R048@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_doc"
+    ],
+    "R049@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_cross"
+    ],
+    "R050@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_cross"
+    ],
+    "R051@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_cross"
+    ],
+    "R052@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_cross"
+    ],
+    "R053@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_cross"
+    ],
+    "R054@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_cross"
+    ],
+    "R055@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_edge"
+    ],
+    "R056@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_edge"
+    ],
+    "R057@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_edge"
+    ],
+    "R058@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_edge"
+    ],
+    "R059@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_edge"
+    ],
+    "R060@3.0": [
+      "engine/policy",
+      "cap.text@1.0.0",
+      "cap.date@1.0.0",
+      "cap.evidence@1.0.0",
+      "engine.f_edge"
+    ]
+  },
+  "base_rules": {
+    "B001@3.0": {
+      "rule_id": "B001",
+      "rule_version": "3.0",
+      "build_status": "compiled",
+      "artifact_version": "av-a2235d5d5babc0c9",
+      "artifact_sha256": "a2235d5d5babc0c9106257cf63b06ebac14b83ca333909e9e3ac00299647cf2d",
+      "trace_path": "",
+      "shared_capabilities": "cap.text@1.0.0,cap.number@1.0.0,cap.date@1.0.0,cap.evidence@1.0.0",
+      "build_seconds": "",
+      "manual_edit_count": "",
+      "accuracy": "",
+      "machine_review_rate": ""
+    },
+    "B001@3.1": {
+      "rule_id": "B001",
+      "rule_version": "3.1",
+      "build_status": "compiled",
+      "artifact_version": "av-1f968cf7366492ca",
+      "artifact_sha256": "1f968cf7366492ca177c71375c9819a21e157553e00708006f3e186c5737a0d7",
+      "trace_path": "",
+      "shared_capabilities": "cap.text@1.0.0,cap.number@1.0.0,cap.date@1.0.0,cap.evidence@1.0.0",
+      "build_seconds": "",
+      "manual_edit_count": "",
+      "accuracy": "",
+      "machine_review_rate": ""
+    }
+  },
+  "entry_count": 62
+}

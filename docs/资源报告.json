@@ -1,0 +1,33 @@
+{
+ "schema": "resource_report/1",
+ "generated_at": "2026-12-08 18:32:04",
+ "inference_stage": {
+  "units": 64,
+  "perception_calls": 93,
+  "backend": "vlm(deepseek-flash)",
+  "latency_ms": {
+   "min": 2936.4,
+   "avg": 9052.7,
+   "max": 27113.1
+  },
+  "note": "每次材料感知一次网关调用（含校验失败回灌重试时不增加材料记录数）"
+ },
+ "token_usage": {
+  "measured_samples": {
+   "单图冒烟": 5746,
+   "12单元小样均值(6并发)": 4306,
+   "含回灌重试最坏": 8571
+  },
+  "per_unit_estimate": "约 4,000—8,600 token（实测样本推导）",
+  "total": "以 DeepSeek 网关账单为准（本报告不虚报，未知值不按 0 补齐）"
+ },
+ "baseline_experiment": {
+  "calls": "64 主跑 + 36 重复推理（tools/judge_baseline.py）",
+  "purpose": "架构优越性实证（49/64 vs 64/64）"
+ },
+ "dev_backend_gold": {
+  "token": 0,
+  "note": "离线开发基座，不产生 API 调用"
+ },
+ "compliance": "自报费用不参与计分（协议明文）；需要用量记录时由组织方采集"
+}

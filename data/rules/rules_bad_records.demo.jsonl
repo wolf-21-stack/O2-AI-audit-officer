@@ -1,0 +1,4 @@
+{"rule_id": "R001", "version": "3.0", "rule_text": "演示：合法规则（已注册，构建 compiled）。"}
+{"rule_id": "R901", "version": "1.0", "rule_text": "演示坏记录：未注册规则，构建落 text_only。"}
+{"rule_id": "R902", "version": "1.0", "rule_text": "演示坏记录：未注册规则，构建落 text_only。"}
+{"rule_id": "R903", "version": "2.0", "rule_text": "演示坏记录：未注册规则，构建落 text_only。"}

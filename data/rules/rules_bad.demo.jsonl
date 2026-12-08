@@ -1,0 +1,5 @@
+{"rule_id": "R001", "version": "3.0", "rule_text": "演示合法行：与既有 R001@3.0 同键，重复导入不产生重复活动项。"}
+{"rule_id": "R002", "version": "3.0", "rule_text": "演示坏行：此行 JSON 被截断
+{"rule_id": "R003"}
+{"version": "3.0", "rule_text": "演示坏行：缺少 rule_id 字段"}
+{"rule_id": "R001", "version": "3.0", "rule_text": "演示重复行：与第 1 行同键，保留第 1 行"}

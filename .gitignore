@@ -1,0 +1,23 @@
+# 运行时产物（打包发布时剔除）
+data/build_*/
+data/runs/
+data/state.json
+product_data/
+__pycache__/
+*.pyc
+.pytest_cache/
+tools/_probe/
+tools/_probe/
+tools/_cardcache/
+tools/_verify/
+tools/_build_vlm/
+tools/_pred_vlm*
+tools/_anno_vlm*
+tools/_config_vlm.json
+tools/_judge_repeats.json
+__pycache__/
+*.pyc
+提交材料/方案报告.html
+提交包/提交材料_正式版/
+.env
+*.key

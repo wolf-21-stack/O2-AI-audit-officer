@@ -1,0 +1,197 @@
+{
+ "units": 64,
+ "mutation_runs": 448,
+ "flip_count": 19,
+ "flips": [
+  {
+   "rule": "B001",
+   "case": "完整单标签与关联证明",
+   "family": "split_labels",
+   "want": "pass",
+   "got": "reject",
+   "want_code": "all_requirements_satisfied",
+   "got_code": "fields_not_same_label",
+   "detail": "型号与材料编号出现在不同的标签上，未处于同一张标签。"
+  },
+  {
+   "rule": "B001",
+   "case": "完整单标签与关联证明",
+   "family": "split_labels",
+   "want": "pass",
+   "got": "reject",
+   "want_code": "all_requirements_satisfied",
+   "got_code": "fields_not_same_label",
+   "detail": "型号与材料编号出现在不同的标签上，未处于同一张标签。"
+  },
+  {
+   "rule": "B001",
+   "case": "90毫米附签",
+   "family": "split_labels",
+   "want": "pass",
+   "got": "reject",
+   "want_code": "all_requirements_satisfied",
+   "got_code": "fields_not_same_label",
+   "detail": "型号与材料编号出现在不同的标签上，未处于同一张标签。"
+  },
+  {
+   "rule": "B001",
+   "case": "90毫米附签",
+   "family": "tri_null",
+   "want": "pass",
+   "got": "ambiguous",
+   "want_code": "all_requirements_satisfied",
+   "got_code": "tag_connection_unconfirmed",
+   "detail": "使用附签承载审核字段，但实拍图未能同时显示附签与该包装的连接关系。"
+  },
+  {
+   "rule": "B001",
+   "case": "90毫米附签",
+   "family": "combo",
+   "want": "pass",
+   "got": "ambiguous",
+   "want_code": "all_requirements_satisfied",
+   "got_code": "tag_connection_unconfirmed",
+   "detail": "使用附签承载审核字段，但实拍图未能同时显示附签与该包装的连接关系。"
+  },
+  {
+   "rule": "B001",
+   "case": "79毫米附签",
+   "family": "split_labels",
+   "want": "pass",
+   "got": "reject",
+   "want_code": "all_requirements_satisfied",
+   "got_code": "fields_not_same_label",
+   "detail": "型号与材料编号出现在不同的标签上，未处于同一张标签。"
+  },
+  {
+   "rule": "B001",
+   "case": "79毫米附签",
+   "family": "tri_null",
+   "want": "pass",
+   "got": "ambiguous",
+   "want_code": "all_requirements_satisfied",
+   "got_code": "tag_connection_unconfirmed",
+   "detail": "使用附签承载审核字段，但实拍图未能同时显示附签与该包装的连接关系。"
+  },
+  {
+   "rule": "B001",
+   "case": "79毫米附签",
+   "family": "combo",
+   "want": "pass",
+   "got": "ambiguous",
+   "want_code": "all_requirements_satisfied",
+   "got_code": "tag_connection_unconfirmed",
+   "detail": "使用附签承载审核字段，但实拍图未能同时显示附签与该包装的连接关系。"
+  },
+  {
+   "rule": "B001",
+   "case": "79毫米附签",
+   "family": "split_labels",
+   "want": "pass",
+   "got": "reject",
+   "want_code": "all_requirements_satisfied",
+   "got_code": "fields_not_same_label",
+   "detail": "型号与材料编号出现在不同的标签上，未处于同一张标签。"
+  },
+  {
+   "rule": "B001",
+   "case": "79毫米附签",
+   "family": "tri_null",
+   "want": "pass",
+   "got": "ambiguous",
+   "want_code": "all_requirements_satisfied",
+   "got_code": "tag_connection_unconfirmed",
+   "detail": "使用附签承载审核字段，但实拍图未能同时显示附签与该包装的连接关系。"
+  },
+  {
+   "rule": "B001",
+   "case": "79毫米附签",
+   "family": "combo",
+   "want": "pass",
+   "got": "ambiguous",
+   "want_code": "all_requirements_satisfied",
+   "got_code": "tag_connection_unconfirmed",
+   "detail": "使用附签承载审核字段，但实拍图未能同时显示附签与该包装的连接关系。"
+  },
+  {
+   "rule": "B001",
+   "case": "到期当天",
+   "family": "split_labels",
+   "want": "pass",
+   "got": "reject",
+   "want_code": "all_requirements_satisfied",
+   "got_code": "fields_not_same_label",
+   "detail": "型号与材料编号出现在不同的标签上，未处于同一张标签。"
+  },
+  {
+   "rule": "B001",
+   "case": "到期当天",
+   "family": "split_labels",
+   "want": "pass",
+   "got": "reject",
+   "want_code": "all_requirements_satisfied",
+   "got_code": "fields_not_same_label",
+   "detail": "型号与材料编号出现在不同的标签上，未处于同一张标签。"
+  },
+  {
+   "rule": "R021",
+   "case": "同标签",
+   "family": "split_labels",
+   "want": "pass",
+   "got": "reject",
+   "want_code": "same_label",
+   "got_code": "split_labels",
+   "detail": "型号与材料编号分散在两张标签上，即使同框也不满足要求。"
+  },
+  {
+   "rule": "R021",
+   "case": "边界未知",
+   "family": "split_labels",
+   "want": "ambiguous",
+   "got": "reject",
+   "want_code": "label_boundary_uncertain",
+   "got_code": "split_labels",
+   "detail": "型号与材料编号分散在两张标签上，即使同框也不满足要求。"
+  },
+  {
+   "rule": "R026",
+   "case": "三角单点",
+   "family": "bbox_null",
+   "want": "pass",
+   "got": "ambiguous",
+   "want_code": "tri_dot_ok",
+   "got_code": "dot_position_uncertain",
+   "detail": "无法确认点与边框的位置关系。"
+  },
+  {
+   "rule": "R026",
+   "case": "三角单点",
+   "family": "combo",
+   "want": "pass",
+   "got": "ambiguous",
+   "want_code": "tri_dot_ok",
+   "got_code": "dot_position_uncertain",
+   "detail": "无法确认点与边框的位置关系。"
+  },
+  {
+   "rule": "R026",
+   "case": "外点",
+   "family": "bbox_null",
+   "want": "reject",
+   "got": "ambiguous",
+   "want_code": "dot_outside_frame",
+   "got_code": "dot_position_uncertain",
+   "detail": "无法确认点与边框的位置关系。"
+  },
+  {
+   "rule": "R026",
+   "case": "外点",
+   "family": "combo",
+   "want": "reject",
+   "got": "ambiguous",
+   "want_code": "dot_outside_frame",
+   "got_code": "dot_position_uncertain",
+   "detail": "无法确认点与边框的位置关系。"
+  }
+ ]
+}

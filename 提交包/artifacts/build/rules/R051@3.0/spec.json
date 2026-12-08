@@ -1,0 +1,147 @@
+{
+  "engine": "f_cross",
+  "check": "r051",
+  "params": {},
+  "applicability": {
+    "mode": "all"
+  },
+  "facts_to_check": [
+    {
+      "source": "package_photos|tag_photos",
+      "fields": "*",
+      "extras": [
+        "label_boundary",
+        "carrier",
+        "tag_connection",
+        "voided_mark",
+        "shapes",
+        "view"
+      ]
+    },
+    {
+      "source": "certificate_pages",
+      "fields": "*",
+      "extras": [
+        "voided_mark",
+        "matrix"
+      ]
+    }
+  ],
+  "normalization": [
+    "总则NFKC+strip",
+    "型号归一化(忽略大小写/半角空格/连字符，O≠0、I≠1)",
+    "仅原文明示单位换算(g/kg=1000,cm/mm=10,L/mL=1000)，数值精确比较无容差",
+    "日期YYYY-MM-DD真实公历，闭区间含起止日"
+  ],
+  "decision_order": [
+    "适用性",
+    "已证实不满足(reject)",
+    "影响结论的未知(ambiguous)",
+    "全部满足(pass)"
+  ],
+  "label_conditions": {
+    "pass": [
+      "全部适用要求满足",
+      "明确不适用(rule_not_applicable)"
+    ],
+    "reject": [
+      "完整清晰范围内字段缺失或不一致",
+      "格式/结构/数值/日期不符",
+      "位置或载体不符合"
+    ],
+    "ambiguous": [
+      "适用条件未知",
+      "必要信息不可读",
+      "无法确认的结构或关系",
+      "规则明示的冲突条款"
+    ]
+  },
+  "clarifications": [
+    {
+      "point": "缺失与不可读",
+      "resolution": "仅完整清晰规定检查范围确认不存在才判缺失(reject)；不可读按证据不足(ambiguous)"
+    },
+    {
+      "point": "未提交与下载失败",
+      "resolution": "未提交按规则明示处理；下载失败为 error 不是 ambiguous"
+    }
+  ],
+  "deps": [
+    "engine/policy",
+    "cap.text@1.0.0",
+    "cap.date@1.0.0",
+    "cap.evidence@1.0.0",
+    "engine.f_cross"
+  ],
+  "sop": {
+    "applicability": {
+      "mode": "all"
+    },
+    "facts_to_check": [
+      {
+        "source": "package_photos|tag_photos",
+        "fields": "*",
+        "extras": [
+          "label_boundary",
+          "carrier",
+          "tag_connection",
+          "voided_mark",
+          "shapes",
+          "view"
+        ]
+      },
+      {
+        "source": "certificate_pages",
+        "fields": "*",
+        "extras": [
+          "voided_mark",
+          "matrix"
+        ]
+      }
+    ],
+    "normalization": [
+      "总则NFKC+strip",
+      "型号归一化(忽略大小写/半角空格/连字符，O≠0、I≠1)",
+      "仅原文明示单位换算(g/kg=1000,cm/mm=10,L/mL=1000)，数值精确比较无容差",
+      "日期YYYY-MM-DD真实公历，闭区间含起止日"
+    ],
+    "decision_order": [
+      "适用性",
+      "已证实不满足(reject)",
+      "影响结论的未知(ambiguous)",
+      "全部满足(pass)"
+    ],
+    "label_conditions": {
+      "pass": [
+        "全部适用要求满足",
+        "明确不适用(rule_not_applicable)"
+      ],
+      "reject": [
+        "完整清晰范围内字段缺失或不一致",
+        "格式/结构/数值/日期不符",
+        "位置或载体不符合"
+      ],
+      "ambiguous": [
+        "适用条件未知",
+        "必要信息不可读",
+        "无法确认的结构或关系",
+        "规则明示的冲突条款"
+      ]
+    },
+    "clarifications": [
+      {
+        "point": "缺失与不可读",
+        "resolution": "仅完整清晰规定检查范围确认不存在才判缺失(reject)；不可读按证据不足(ambiguous)"
+      },
+      {
+        "point": "未提交与下载失败",
+        "resolution": "未提交按规则明示处理；下载失败为 error 不是 ambiguous"
+      }
+    ]
+  },
+  "rule_id": "R051",
+  "version": "3.0",
+  "status": "compiled",
+  "rule_text": "包装数字批次号须位于证明给出的数字闭区间内。批次号仅允许非负整数，前导零不影响本条数值比较。",
+  "source_sha256": "0c27597e0641529f6bee155f20c60ca75d64f72aee0cbd13ddcaa1d7b271dd22"
+}
