@@ -32,6 +32,9 @@ code, pre { font-family: Consolas, monospace; font-size: 8.5pt; background: #f2f
 pre { padding: 6px 8px; white-space: pre-wrap; }
 .page-break { page-break-before: always; }
 .cover-note { color: #555; font-size: 9pt; margin-bottom: 8px; }
+.sheet { font-size: 9.5pt; }
+.sheet table { font-size: 8pt; }
+.sheet td, .sheet th { padding: 2px 4px; }
 """
 
 
@@ -39,18 +42,17 @@ def md2html(md_text):
     return markdown.markdown(md_text, extensions=["tables", "fenced_code"])
 
 
-def split_sections(body_md):
-    """按 `# 一级标题` 切章，每章独立分页。"""
+def split_sections(body_md, per_page=2):
+    """按 `# 一级标题` 切章，每 per_page 章合并为一页。"""
     parts = re.split(r"\n(?=# )", "\n" + body_md.strip())
-    out = []
+    blocks = []
     for part in parts:
         if not part.strip():
             continue
         m = re.match(r"#\s*(.+?)\n(.*)", part.strip(), re.S)
-        title = m.group(1).strip()
-        html = md2html(m.group(2))
-        out.append(f'<div class="section page-break"><h1>{title}</h1>{html}</div>')
-    return out
+        blocks.append(f"<h1>{m.group(1).strip()}</h1>{md2html(m.group(2))}")
+    return ['<div class="section page-break">' + "".join(blocks[i:i + per_page]) + "</div>"
+            for i in range(0, len(blocks), per_page)]
 
 
 def main():
@@ -59,7 +61,7 @@ def main():
     html = f"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <title>SHEIN AI 创新挑战赛 · O2 方案报告</title><style>{css}</style></head><body>
 <div class="cover-note">SHEIN AI 创新挑战赛 · 赛题 O2 AI 商品审核官 · 方案报告（第 1—2 页为作品说明单，正文各章独立成页，合计不超过 10 页）</div>
-{md2html(sheet)}
+<div class="sheet">{md2html(sheet)}</div>
 {''.join(split_sections(body_md))}
 </body></html>"""
     html_path = MATERIAL / "方案报告.html"

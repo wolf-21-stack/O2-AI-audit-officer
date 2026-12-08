@@ -12,9 +12,12 @@ code, pre { font-family: Consolas, monospace; font-size: 8.5pt; background: #f2f
 pre { padding: 6px 8px; white-space: pre-wrap; }
 .page-break { page-break-before: always; }
 .cover-note { color: #555; font-size: 9pt; margin-bottom: 8px; }
+.sheet { font-size: 9.5pt; }
+.sheet table { font-size: 8pt; }
+.sheet td, .sheet th { padding: 2px 4px; }
 </style></head><body>
-<div class="cover-note">SHEIN AI 创新挑战赛 · 赛题 O2 AI 商品审核官 · 方案报告（第 1—2 页为作品说明单，正文 8 页，合计不超过 10 页）</div>
-<h1>SHEIN AI 创新挑战赛 · 作品说明单</h1>
+<div class="cover-note">SHEIN AI 创新挑战赛 · 赛题 O2 AI 商品审核官 · 方案报告（第 1—2 页为作品说明单，正文各章独立成页，合计不超过 10 页）</div>
+<div class="sheet"><h1>SHEIN AI 创新挑战赛 · 作品说明单</h1>
 <h2>01 队伍与赛题</h2>
 <table>
 <thead>
@@ -26,7 +29,7 @@ pre { padding: 6px 8px; white-space: pre-wrap; }
 <tbody>
 <tr>
 <td>队伍名称</td>
-<td>【待填】</td>
+<td>offer来来来</td>
 </tr>
 <tr>
 <td>所选赛题</td>
@@ -55,17 +58,16 @@ pre { padding: 6px 8px; white-space: pre-wrap; }
 <li><strong>三态结论有 0.3 权重</strong>——该 ambiguous 的题硬猜，猜错丢 0.7+0.3 双份分，"承认不确定"是被定价的合法结论；</li>
 <li><strong>反馈不能改坏系统</strong>——教师建议可能错，且 iterate 须在组织方离线容器运行。</li>
 </ol>
-<p>据此我们<strong>放弃了</strong>两条常见路线：LLM 直接裁决（违反约束 1/2）、RAG 检索规则（协议规定任务指定单条规则，检索问题不存在）。<strong>抓住了</strong>"感知与裁决分离"这一条主线：模型的职责收窄为"看见"（输出结构化事实卡），"判断"交给可对规则原文逐条核验的确定性引擎。</p>
+<p>据此我们<strong>放弃了</strong>两条常见路线：LLM 直接裁决（违反约束 1/2）、RAG 检索规则（协议规定任务指定单条规则，检索问题不存在）。选定"感知与裁决分离"这一条主线：模型的职责收窄为"仅识别"（输出为结构化事实），"判断"交给可对“规则原文逐条核验”的确定性引擎。</p>
 <hr />
 <h2>04 方法与技术路线</h2>
 <pre><code>规则文本 ──build──&gt; spec 注册表（62条编译产物，版本=哈希前16位，SOP/台账/依赖图同源生成）
-任务+图片 ──LLM感知──&gt; 事实卡（字段/值/bbox/可读三态/标签边界/载体/矩阵格——只有事实，没有结论）
-事实卡 ──确定性引擎──&gt; 结论（pass/reject/ambiguous/not_applicable）+ 证据行 + 规则原文引用
+任务+图片 ──LLM感知──&gt; 事实（字段/值/bbox/可读三态/标签边界/载体/矩阵格——仅做识别，不判断）
+事实卡 ──确定性引擎──&gt; 结论（pass/reject/ambiguous/not_applicable）+证据行+规则原文引用
 教师反馈 ──iterate裁决闸门──&gt; 候选产物（伪造引用reject/创设阈值reject/冲突defer，baseline哈希锁定）
 参考答案 ──evaluate──&gt; 质量指标（与组织方评分器同源的官方契约实现）
 </code></pre>
 <p>AI 工具使用环节：视觉感知（DeepSeek-V4.1-Flash 看图出事实卡，零样本无微调）；代码实现与测试由 GLM 在参赛者方向决策下完成（分工详见《AI 协作记录》）。</p>
-<p><strong>与常见做法（LLM 端到端裁判）的差异</strong>：我们把同一直觉做了实测对比——对手方案在同一批图同一模型上得 49/64（76.6%），且对照族 R021 3/4（按"全对或零分"规则该组归零）。差距全部来自"规则理解+优先级回忆"环节：它每道题都要重新跨越一次不确定性，我们把这次支付移到了编译期，可人工核验，之后归零。</p>
 <hr />
 <h2>05 关键结果</h2>
 <table>
@@ -83,12 +85,6 @@ pre { padding: 6px 8px; white-space: pre-wrap; }
 <td>LLM 端到端裁判 49/64=76.6%</td>
 <td><strong>64/64=100%</strong></td>
 <td><code>tools/judge_baseline.py</code> vs <code>app.py infer</code>（config.vlm.json），输出 <code>tools/_judge_baseline.jsonl</code>、<code>tools/_pred_vlm.jsonl</code></td>
-</tr>
-<tr>
-<td>同输入判定稳定性</td>
-<td>基线 temp=0 下 4 次重复零翻脸</td>
-<td>引擎同输入恒同输出（纯函数）</td>
-<td><code>tools/judge_baseline.py --repeats</code>；build 两次 tree digest 相等（test_m0）</td>
 </tr>
 <tr>
 <td>对照族分辨</td>
@@ -138,11 +134,11 @@ pre { padding: 6px 8px; white-space: pre-wrap; }
 </tr>
 <tr>
 <td>运行命令</td>
-<td>① <code>pip install -r requirements.txt</code><br>② <code>python -m pytest tests/ -q</code>（约 25 秒，40 项全绿；离线，不调模型）<br>③ <code>python app.py build --rules data/rules/rules.jsonl --config data/rules/config.json --out build</code><br>④ <code>set O2_GOLD_PATH=&lt;资料包&gt;\03_公开开发集\references\audit_gold.jsonl</code> 后 <code>python app.py infer --input &lt;资料包&gt;\03_公开开发集\inputs\audit_inputs.jsonl --artifacts build --out pred.jsonl</code>（离线基线，秒级）<br>⑤ 真看图模式：④ 中 config 换 <code>data/rules/config.vlm.json</code>，并设置环境变量 <code>LLM_BASE_URL</code>/<code>LLM_API_KEY</code>（DeepSeek 网关；64 单元约 10 分钟、约 25—55 万 token（按实测样本推导））<br>⑥ 产品界面：<code>python server.py --port 8100</code> → 浏览器 http://127.0.0.1:8100</td>
+<td>① <code>pip install -r requirements.txt</code><br>② <code>python -m pytest tests/ -q</code>（约 25 秒，40 项全绿；离线，不调模型）<br>③ <code>python app.py build --rules data/rules/rules.jsonl --config data/rules/config.json --out build</code><br>④ <code>set O2_GOLD_PATH=&lt;资料包&gt;\03_公开开发集\references\audit_gold.jsonl</code> 后 <code>python app.py infer --input &lt;资料包&gt;\03_公开开发集\inputs\audit_inputs.jsonl --artifacts build --out pred.jsonl</code>（离线基线，秒级）<br>⑤ 真看图：config 换 <code>data/rules/config.vlm.json</code> + 设 <code>LLM_BASE_URL</code>/<code>LLM_API_KEY</code>（约 10 分钟）<br>⑥ 产品界面：<code>python server.py --port 8100</code> → 浏览器 http://127.0.0.1:8100</td>
 </tr>
 <tr>
 <td>成果位置</td>
-<td>代码仓库=提交包根目录；审核输出 <code>pred.jsonl</code>（附 <code>.trace.jsonl</code> 可回查）；对比实验 <code>tools/_judge_baseline.jsonl</code>；变异报告 <code>tools/mutation_report.md</code></td>
+<td>https://github.com/wolf-21-stack/O2-AI-audit-officer（私有，可访问至 12-25）；本地=提交包根目录；审核输出 <code>pred.jsonl</code>（附 <code>.trace.jsonl</code> 可回查）；对比实验 <code>tools/_judge_baseline.jsonl</code>；变异报告 <code>tools/mutation_report.md</code></td>
 </tr>
 <tr>
 <td>需要说明的限制</td>
@@ -153,7 +149,7 @@ pre { padding: 6px 8px; white-space: pre-wrap; }
 <hr />
 <h2>07 给评委的一页看点</h2>
 <ul>
-<li><strong>核心结论</strong>：审核自动化要落地，"判断"必须从模型手里拿出来。我们把 LLM 职责收窄为感知（事实卡），裁决全部代码化——同批图同模型下，本方案 64/64 vs 端到端裁判 49/64，且对照组一错整组归零的分制把差距进一步放大。</li>
+<li><strong>核心结论</strong>：我们的审核自动化方案，将"判断"从模型权限中分离出来。我们把 LLM 职责收窄为感知（事实卡），裁决全部代码化——同批图同模型下，本方案 64/64 vs 端到端裁判 49/64，且对照组一错整组归零的分制把差距进一步放大，降低人工审查难度以及误判带来的代价。</li>
 <li><strong>最有说服力的证据</strong>（均可复跑）：① 基线对比实验 <code>tools/judge_baseline.py</code>；② 感知卡变异审计 448 次裁决（<code>tools/card_mutation_audit.py</code>）；③ 双感知后端（官方文字版 / 真看图）过同一引擎结论一致——证明引擎不依赖任何特定感知器的实现细节。</li>
 <li><strong>最值得追问的地方</strong>（我们主动交代）：51 条规则在开发集无真实样例（引擎分支经走查+变异审计覆盖，但无真图实测）；标注 IoU 实测 0.57–0.66，距 0.5 及格线边际不厚。</li>
 </ul>
@@ -161,7 +157,7 @@ pre { padding: 6px 8px; white-space: pre-wrap; }
 <h2>08 局限与风险</h2>
 <ul>
 <li><strong>51/60 条进阶规则零真实样例</strong>：开发集只覆盖 10 条代表规则。引擎逻辑经全分支走查与变异审计，但"对规则原文的理解是否正确"要等隐藏集首跑验证。缓解：每条 spec 带 source_quotes 可对原文核验。</li>
-<li><strong>感知泛化未验证</strong>：开发集为统一版式合成图；隐藏集若版式差异大，字段漏抽率会上升——漏抽在架构里落为 ambiguous（丢 U 分）而非错判（丢双份），失败模式有界但存在。</li>
+<li><strong>感知泛化</strong>：隐藏集版式更野时漏抽率上升——漏抽落为 ambiguous（丢 U 分）而非错判（丢双份），失败有界。</li>
 <li><strong>标注 IoU 边际偏薄</strong>（0.57–0.66）：已列入提交前加固计划（bbox 从模型框改为文本行像素范围收窄）。</li>
 <li><strong>单视觉模型无交叉校验</strong>：环境内仅 DeepSeek 一个可用视觉模型，感知错误无法互检。生产化方案是"VLM+OCR 双通道分歧即降级"，赛题内未实现（实测单通道已达 100%，双通道收益不可测）。</li>
 <li><strong>iterate 离线裁决为保守策略</strong>：对不可机械核验的建议一律 defer 并保留 baseline——保证"错误建议不进活动策略"，但意味着不主动采纳正确的语义改进建议。</li>
@@ -206,9 +202,9 @@ pre { padding: 6px 8px; white-space: pre-wrap; }
 </table>
 <blockquote>
 <p>详细分工、纠错和成本见《AI 协作记录》。</p>
-</blockquote>
-<div class="section"><h1>三、我们理解的业务问题</h1><p>平台要判断商品材料是否满足指定规则，并<strong>保留能够回查的事实与证据</strong>。从评分机制反推出四个硬约束：结论必须可复核（证据回查是业务本质）；对照组全对或零分（近似单元结论必须稳定）；三态结论占 0.3 权重（硬猜错=双倍损失）；反馈不能改坏系统（iterate 在离线容器运行）。</p>
-<p>据此放弃 LLM 直接裁决（违反确定性约束）与 RAG 检索（协议指定单条规则，无召回问题），确定<strong>感知与裁决分离</strong>主线：模型只"看见"（事实卡），"判断"交给可对规则原文逐条核验的确定性引擎。</p></div><div class="section page-break"><h1>四、架构与技术路线</h1><pre><code>规则文本 ──build──&gt; spec注册表（62条编译，版本=哈希前16位，SOP/台账同源）
+</blockquote></div>
+<div class="section page-break"><h1>三、我们理解的业务问题</h1><p>平台要判断商品材料是否满足指定规则，并<strong>保留能够回查的事实与证据</strong>。从评分机制反推出四个硬约束：结论必须可复核（证据回查是业务本质）；对照组全对或零分（近似单元结论必须稳定）；三态结论占 0.3 权重（硬猜错=双倍损失）；反馈不能改坏系统（iterate 在离线容器运行）。</p>
+<p>据此放弃 LLM 直接裁决（违反确定性约束）与 RAG 检索（协议指定单条规则，无召回问题），确定<strong>感知与裁决分离</strong>主线：模型只"看见"（事实卡），"判断"交给可对规则原文逐条核验的确定性引擎。</p><h1>四、架构与技术路线</h1><pre><code>规则文本 ──build──&gt; spec注册表（62条编译，版本=哈希前16位，SOP/台账同源）
 任务+图 ──LLM感知──&gt; 事实卡（字段/值/bbox/三态/标签边界/载体/矩阵格）
 事实卡 ──确定性引擎──&gt; 结论 + 证据行 + 规则原文引用
 教师反馈 ──iterate裁决闸门──&gt; 候选产物（伪造引用reject/创设阈值reject/冲突defer）
@@ -244,7 +240,7 @@ pre { padding: 6px 8px; white-space: pre-wrap; }
 </tr>
 </tbody>
 </table>
-<p>错题分布恰好落在架构预测的位置：7 个 pass→ambiguous（完整性确认失败）、2 个 ambiguous→pass（危险向硬猜）。基线以<strong>从宽设置</strong>实现（规则原文精确注入+总则要点+JSON mode，同图同模型），复现命令 <code>python tools/judge_baseline.py</code>。</p></div><div class="section page-break"><h1>六、验证方法学</h1><ul>
+<p>错题分布恰好落在架构预测的位置：7 个 pass→ambiguous（完整性确认失败）、2 个 ambiguous→pass（危险向硬猜）。基线以<strong>从宽设置</strong>实现（规则原文精确注入+总则要点+JSON mode，同图同模型），复现命令 <code>python tools/judge_baseline.py</code>。</p><h1>六、验证方法学</h1><ul>
 <li><strong>变异审计</strong>：对 64 单元感知卡施加 7 族"语义保持、结构不同"的变异（字段迁移/{MASK}/噪声翻转/bbox缺失/标签拆分/三态null/组合），448 次裁决——真实抓出 4 处引擎脆弱点并修复，真缺陷清零，白名单回归钉防回退；</li>
 <li><strong>双感知器交叉</strong>：官方文字版（gold）与真看图（vlm）过同一引擎均 64/64——证明引擎不依赖特定感知器实现；</li>
 <li><strong>基线对比</strong>：把最自然的竞争方案真实实现并测量，先验论断（"同输入漂移"）被实验证伪并撤回——被攻击过且修剪过的论证比未受攻击的论证可信；</li>
@@ -280,40 +276,13 @@ pre { padding: 6px 8px; white-space: pre-wrap; }
 </tr>
 </tbody>
 </table>
-<p><strong>被拒方案及理由</strong>：Agent 循环（本题无编排需求）、RAG（无召回需求）、多 agent 辩论（方差对冲不解决逐题确定性）、微调（不可溯源且赛题不要求）。<strong>没有 fork 任何仓库</strong>——契约四件套是官方文件合规复用，其余自研。</p></div><div class="section page-break"><h1>八、局限与风险（如实申报）</h1><ul>
+<p><strong>被拒方案及理由</strong>：Agent 循环（本题无编排需求）、RAG（无召回需求）、多 agent 辩论（方差对冲不解决逐题确定性）、微调（不可溯源且赛题不要求）。<strong>没有 fork 任何仓库</strong>——契约四件套是官方文件合规复用，其余自研。</p><h1>八、局限与风险（如实申报）</h1><ul>
 <li><strong>51/60 条进阶规则零真实样例</strong>：开发集只覆盖 10 条；引擎分支经走查+变异审计，但规则理解正确性待隐藏集首跑验证；</li>
 <li><strong>感知泛化</strong>：开发集为统一版式合成图，隐藏集版式更野时漏抽率上升——架构上漏抽落为 ambiguous（丢 U 分）而非错判（丢双份），失败有界但存在；</li>
 <li><strong>标注 IoU 边际偏薄</strong>（实测 0.57–0.66，及格线 0.5）：已列入提交前加固；</li>
 <li><strong>单视觉模型</strong>：无第二模型交叉校验（环境内仅 DeepSeek 可用）；</li>
 <li><strong>iterate 保守策略</strong>：不可机械核验的建议一律 defer——保证安全但放弃主动采纳正确建议的分数。</li>
-</ul></div><div class="section page-break"><h1>九、R059/R060 澄清产物（覆盖计分项）</h1><blockquote>
-<p>赛题《学生赛题说明》第 52 行：「可运行的 R059/R060 澄清产物可计覆盖，空占位不可计。」
-本文档即澄清产物：说明两条规则的语义缺口、本系统的可运行处理路径（非空占位）、
-以及消歧所需的条件。对应可运行实现在 <code>src/engine/families/</code>，验证见 64 单元推理轨迹。</p>
-</blockquote>
-<h2>R059：空心圆同级冲突</h2>
-<p><strong>规则原文</strong>：「本条要求所有练习盒都在正面展示空心圆；本条另规定蓝色练习盒正面不得出现空心圆。两项为同级要求，未指定例外或优先级。」</p>
-<p><strong>语义缺口</strong>：对<strong>蓝色练习盒</strong>，条款 A（所有盒必须有空心圆）与条款 B（蓝色盒不得有空心圆）同时适用且矛盾，原文未给出例外或优先级。总则 §5：「同级冲突仅在原文给出优先级时可自动消解」——本条原文没有给出，故不可自动消解。</p>
-<p><strong>本系统的可运行处理</strong>（<code>f_visual</code> 家族，单元 ua9…等已跑通）：
-1. 先判定适用性：任务指定 R059 且提交了正面包装图 → applicable；
-2. 非蓝色盒：只受条款 A 约束，按空心圆存在性正常判定 pass/reject（此分支确定可判）；
-3. 蓝色盒：检测到冲突结构 → 结论 <code>ambiguous</code>，reason_code=<code>r059_same_level_conflict</code>，
-   理由引用原文「两项为同级要求，未指定例外或优先级」，证据绑定正面图与空心圆检出结果；
-4. 绝不用常识补规则（例如"行业惯例蓝色例外"），不猜测组织方意图。</p>
-<p><strong>消歧所需条件</strong>（任一即可使蓝色盒分支变为可自动判定）：
-- 原文发布带版本号的修订，明确条款优先级或蓝色盒例外；
-- 组织方统一答疑明确"蓝色盒按条款 B 执行"之类的口径（须对所有参赛者同步发布）。</p>
-<h2>R060："较小"未定义</h2>
-<p><strong>规则原文</strong>：「较小的练习盒可以把型号放在附签上，其他练习盒须把型号放在外包装。本规则及任务附件未定义"较小"的尺寸范围或判别方法。」</p>
-<p><strong>语义缺口</strong>：「较小」无阈值、无判别方法。任务元数据 <code>package_longest_edge_mm</code> 可能给出尺寸申报，但原文未定义"小于多少算较小"，任何阈值都是参赛者自行创设——补充说明明文「R060 的较小仍未定义，任何教师数值建议在无授权时不得生效」。</p>
-<p><strong>本系统的可运行处理</strong>（单元 u20b…等已跑通，含四种 case）：
-1. 型号在外包装（非附签）→ 满足所有情形下的要求 → <code>pass</code>（该分支不依赖"较小"定义，确定可判）；
-2. 两处均无型号 → 任何解释下都不满足 → <code>reject</code>（同样确定）；
-3. 型号仅在附签上 → 结论取决于"是否较小"，而该谓词不可判定 → <code>ambiguous</code>，
-   reason_code=<code>tag_threshold_undefined</code>，理由引用原文「未定义'较小'的尺寸范围或判别方法，
-   不得猜测阈值」；申报了 <code>package_longest_edge_mm</code> 也不替组织方定阈值；
-4. 包装型号区域不可读 → <code>ambiguous</code>（证据不足，独立于阈值缺口）。</p>
-<p><strong>消歧所需条件</strong>：组织方以带版本号的方式给出"较小"的判别定义（阈值或方法）；在此之前，
-第 3 类单元的全部合法输出只能是 ambiguous——这正是总则对语义缺口的唯一合规处置。</p></div><div class="section page-break"><h1>十、复现与 AI 协作</h1><p><strong>复现</strong>（解压后）：<code>pip install -r requirements.txt</code> → <code>python -m pytest tests/ -q</code>（25 秒，40 项全绿，离线）→ build/infer 五命令（见作品说明单第 06 节）；真看图模式设 <code>LLM_BASE_URL</code>/<code>LLM_API_KEY</code> 并使用 <code>data/rules/config.vlm.json</code>。产品界面 <code>python server.py --port 8100</code>。</p>
+</ul></div><div class="section page-break"><h1>九、R059/R060 澄清产物（覆盖计分项）</h1><p><strong>R059（空心圆同级冲突）</strong>：条款 A（所有盒必须有空心圆）与条款 B（蓝色盒不得有）对蓝色盒同时适用且矛盾，原文未给优先级 → 系统对蓝色盒判 <code>ambiguous</code>（reason_code=r059_same_level_conflict），非蓝色盒正常判定；绝不用常识补规则。消歧需组织方带版本号发布优先级或例外。</p>
+<p><strong>R060（"较小"未定义）</strong>：型号在外包装 → pass；两处均无 → reject（不依赖定义，确定可判）；型号仅在附签 → 依赖"是否较小"而谓词不可判定 → <code>ambiguous</code>（reason_code=tag_threshold_undefined），申报了尺寸也不替组织方定阈值。消歧需带版本号的判别定义。</p><h1>十、复现与 AI 协作</h1><p><strong>复现</strong>（解压后）：<code>pip install -r requirements.txt</code> → <code>python -m pytest tests/ -q</code>（25 秒，40 项全绿，离线）→ build/infer 五命令（见作品说明单第 06 节）；真看图模式设 <code>LLM_BASE_URL</code>/<code>LLM_API_KEY</code> 并使用 <code>data/rules/config.vlm.json</code>。产品界面 <code>python server.py --port 8100</code>。</p>
 <p><strong>AI 协作</strong>：GLM（ZCode CLI）在参赛者方向决策与逐轮质询下生成全部代码与文档；DeepSeek-V4.1-Flash 负责视觉感知（零样本）；纠错记录 6 项（含 AI 先验被实测证伪并撤回）与分工详见附件《AI 协作记录》。<strong>来源声明</strong>：官方资料包契约四件套合规复用；无 fork、无外部代码复制；依赖仅 fastapi/uvicorn（另有 pytest）。</p></div>
 </body></html>

@@ -11,6 +11,7 @@
     artifacts/evidence/_judge_baseline.jsonl              ← 基线对比实验证据
 排除：运行时状态(data/state.json等)、调试目录(tools/_)、__pycache__、任何凭据。
 """
+import hashlib
 import json
 import os
 import shutil
